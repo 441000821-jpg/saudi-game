@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لعبة سعوديتنا فخرنا</title>
+  <style>
+    body {
+      font-family: "Tajawal", Tahoma, Arial, sans-serif;
+      text-align: center;
+      background: #006c35;
+      color: white;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 22px;
+      margin: 20px 0;
+    }
+    .option {
+      display: block;
+      background: white;
+      color: #006c35;
+      padding: 12px;
+      margin: 10px auto;
+      width: 250px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #f1f1f1;
+    }
+    #feedback {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    #nextBtn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 18px;
+      background: #9fc94b;
+      color: #06393a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+    #nextBtn:hover {
+      background: #7fb03a;
+    }
+    #result {
+      font-size: 24px;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🇸🇦 سعوديتنا فخرنا 🇸🇦</h1>
+
+  <div id="quiz"></div>
+  <div id="feedback"></div>
+  <button id="nextBtn" onclick="nextQuestion()">التالي</button>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      {
+        question: "متى تم توحيد المملكة العربية السعودية؟",
+        options: ["١٩٣٠", "١٩٣٢", "١٩٤٥", "١٩٢٥"],
+        answer: 1,
+        correctMsg: "🎉 يا نجمة الوطن، إجابة ترفع الراس!",
+        hint: "الرقم فيه ٣٢، ركزي!"
+      },
+      {
+        question: "ما هو لون العلم السعودي؟",
+        options: ["أحمر", "أخضر", "أزرق", "أبيض"],
+        answer: 1,
+        correctMsg: "🌟 خضراء يا أرض الخير، إجابة مميزة!",
+        hint: "لون يرمز للسلام والإسلام"
+      },
+      {
+        question: "ما هي عاصمة المملكة العربية السعودية؟",
+        options: ["الرياض", "جدة", "مكة", "المدينة"],
+        answer: 0,
+        correctMsg: "🏙️ الرياض نبض المملكة، إجابة رائعة!",
+        hint: "مدينة فيها الديوان الملكي"
+      },
+      {
+        question: "ما هو شعار اليوم الوطني السعودي لعام 2025؟",
+        options: ["هي لنا دار", "نحلم ونحقق", "فوق هام السحب", "سعوديتنا فخرنا"],
+        answer: 3,
+        correctMsg: "🎈 فخرنا في سعوديتنا، إجابة ولا أروع!",
+        hint: "اسم اللعبة نفسها 😉"
+      },
+      {
+        question: "من هو مؤسس المملكة العربية السعودية؟",
+        options: ["الملك سلمان", "الملك عبد العزيز", "الملك فهد", "الملك سعود"],
+        answer: 1,
+        correctMsg: "👑 عبد العزيز بن عبد الرحمن... مؤسس المجد!",
+        hint: "اسمه على أغلب الشوارع الرئيسية"
+      },
+      {
+        question: "كم عدد مناطق المملكة الإدارية؟",
+        options: ["١٣", "١٥", "١١", "١٢"],
+        answer: 0,
+        correctMsg: "🗺️ ١٣ منطقة... إجابة دقيقة يا بطلة!",
+        hint: "أكثر من ١٠ وأقل من ١٤"
+      },
+      {
+        question: "ما اسم أطول ناطحة سحاب في السعودية؟",
+        options: ["برج الفيصلية", "برج المملكة", "برج جدة", "برج رافال"],
+        answer: 2,
+        correctMsg: "🏙️ برج جدة... طموحنا يعانق السماء!",
+        hint: "المدينة الساحلية الكبيرة"
+      },
+      {
+        question: "أي مدينة تُعرف بعروس البحر الأحمر؟",
+        options: ["الدمام", "جدة", "ينبع", "الخبر"],
+        answer: 1,
+        correctMsg: "🌊 جدة... عروس البحر الأحمر بلا منازع!",
+        hint: "فيها الكورنيش الشهير"
+      },
+      {
+        question: "ما هو اسم العملة السعودية؟",
+        options: ["الدينار", "الدرهم", "الريال", "الجنيه"],
+        answer: 2,
+        correctMsg: "💰 الريال السعودي... رمز اقتصادنا القوي!",
+        hint: "تسمعينه يوميًا في السوق"
+      },
+      {
+        question: "من هو ولي العهد السعودي الحالي؟",
+        options: ["الملك سلمان", "الأمير محمد بن سلمان", "الأمير عبد الله", "الأمير تركي"],
+        answer: 1,
+        correctMsg: "⚡ محمد بن سلمان... قائد الرؤية والطموح!",
+        hint: "رؤية 2030 من أفكاره"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let attempts = 0;
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("quiz").innerHTML = `
+        <div class="question">${q.question}</div>
+        ${q.options.map((opt, i) => `
+          <div class="option" onclick="checkAnswer(${i})">${opt}</div>
+        `).join("")}
+      `;
+      document.getElementById("feedback").innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+      attempts = 0;
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[currentQuestion];
+      const correct = selected === q.answer;
+
+      const options = document.querySelectorAll(".option");
+      options.forEach(opt => opt.style.pointerEvents = "none");
+
+      if (correct) {
+        score++;
+        document.getElementById("feedback").innerHTML = q.correctMsg;
+        document.getElementById("nextBtn").style.display = "inline-block";
+      } else {
+        attempts++;
+        if (attempts === 1) {
+          document.getElementById("feedback").innerHTML =
+            `😢 أفاااااااا... ما توقعناها منك! يلا فرصة ثانية 🔁<br><span style="font-size:18px;">تلميح: ${q.hint}</span>`;
+          options.forEach(opt => opt.style.pointerEvents = "auto");
+        } else {
+          document.getElementById("feedback").innerHTML =
+            "💔 للأسف، خلصت المحاولات! ننتقل للسؤال التالي.";
+          document.getElementById("nextBtn").style.display = "inline-block";
+        }
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").innerHTML = "";
+      document.getElementById("feedback").innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("result").innerHTML =
+        `🎊 انتهت اللعبة!<br>درجتك: ${score} من ${questions.length}<br><br>
+        🇸🇦 فخرٌ لنا أن نعيش على أرضٍ يقودها الملوك بحكمة، ويُعانق شعبها المجد بشغف.<br>
+        💚 سعودي؟ إذًا أنت تنتمي لعزٍ لا يُقارن، وأرضٍ لا تُهزم!`;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+
+
+

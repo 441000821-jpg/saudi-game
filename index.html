@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لعبة سعوديتنا</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #9fc94b;
+      --accent-dark: #7fb03a;
+      --overlay: rgba(0,0,0,0.55);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      background: url("your-image-path.png") no-repeat center center fixed;
+      background-size: cover;
+      color: #0c4d04;
+    }
+
+    .overlay {
+      background: var(--overlay);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .flag {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px auto;
+      border: 4px solid rgba(2, 49, 18, 0.2);
+    }
+
+    .flag img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin: 10px 0;
+    }
+
+    h1 .num {
+      color: var(--accent);
+      font-size: 52px;
+      font-weight: 900;
+    }
+
+    .desc {
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn.importance {
+      background: var(--accent);
+      color: #06393a;
+    }
+
+    .btn.importance:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn.start {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: #efefef;
+    }
+
+    .btn.start:hover {
+      background: rgba(53, 208, 63, 0.242);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="container">
+      <div class="logo">عرّنا بطبعنا — اليوم الوطني السعودي 95</div>
+
+      <div class="flag">
+        <img src="c:\Users\madan\OneDrive\الصور\لقطات الشاشة\Screenshot 2025-09-18 201310.png" alt="علم السعودية">
+      </div>
+
+      <h1>لعبة سعوديتنا <span class="num"></span></h1>
+
+      <div class="buttons">
+        <button class="btn importance" id="btn-important">اضغط هنا للأهمية</button>
+        <button class="btn start" id="btn-start">اضغط هنا لبدء اللعبة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // زر الأهمية
+    document.getElementById('btn-important').addEventListener('click', function() {
+      alert("ابداع طالبات علوم الحاسب الرائعين -(مدى، لين، دانه، خلود، بيان)");
+    });
+
+    // زر بدء اللعبة
+    document.getElementById('btn-start').addEventListener('click', function() {
+      alert("ابدأ اللعبة!");
+      location.href = "p2.html"; // الانتقال إلى صفحة الأسئلة
+    });
+  </script>
+
+</body>
+</html>
